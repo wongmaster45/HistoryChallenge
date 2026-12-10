@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Geschichts-Challenge: Zeitstrahl & Quiz</title>
-    <!-- Tailwind CSS für modernes, responsives Design -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel für historische Überschriften & Inter für klare Lesbarkeit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
     <script>
         tailwind.config = {
             theme: {
@@ -43,9 +40,7 @@
             }
         }
     </script>
-
     <style>
-        /* Custom Styles für historische Textur und weiche Animationen */
         body {
             background-color: #0f172a;
             background-image: 
@@ -54,36 +49,28 @@
             min-height: 100vh;
             -webkit-tap-highlight-color: transparent;
         }
-
         .parchment-card {
             background: linear-gradient(145deg, #fcfaf5 0%, #f5ebd6 100%);
             box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(217, 119, 6, 0.3);
         }
-
         .gold-border {
             border: 1px solid rgba(217, 119, 6, 0.4);
         }
-
         @keyframes fadeInScale {
             from { opacity: 0; transform: translateY(10px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
-
         .animate-enter {
             animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-6px); }
             75% { transform: translateX(6px); }
         }
-
         .animate-shake {
             animation: shake 0.35s ease-in-out;
         }
-
-        /* Zeitstrahl Linie */
         .timeline-connector {
             position: relative;
         }
@@ -101,21 +88,11 @@
     </style>
 </head>
 <body class="font-sans text-slate-900 flex flex-col items-center justify-center p-3 sm:p-6">
-
-    <!-- ===================================================================== -->
-    <!-- KONFIGURATIONSBEREICH FÜR DEIN REFERAT                                -->
-    <!-- Hier kannst du Titel, Ereignisse und Quizfragen ganz einfach ändern!  -->
-    <!-- ===================================================================== -->
     <script>
         const GAME_DATA = {
-            // 1. Allgemeines zum Referat
             topicTitle: "Die neue Ostpolitik von 1969",
             subtitle: "Im Fokus: Willy Brandt",
             presenterName: "Schneider-Geschichten",
-
-            // 2. RUNDE 1: Zeitstrahl-Ereignisse
-            // WICHTIG: Trage die Ereignisse hier in der RICHTIGEN chronologischen Reihenfolge ein!
-            // Das Spiel mischt sie beim Start automatisch durch.
             timelineEvents: [
                 {
                     year: "ab 1955",
@@ -148,9 +125,6 @@
                     hint: "Beide deutschen Staaten erkennen sich als gleichberechtigte, souveräne Staaten an und richten Ständige Vertretungen ein."
                 }
             ],
-
-            // 3. RUNDE 2: Wissens-Quiz (Multiple Choice)
-            // correctIndex: 0 = 1. Antwort, 1 = 2. Antwort, 2 = 3. Antwort, 3 = 4. Antwort
             quizQuestions: [
                 {
                     question: "Unter welchem bekannten Leitspruch stand Willy Brandts Neue Ostpolitik gegenüber der DDR?",
@@ -210,15 +184,7 @@
             ]
         };
     </script>
-    <!-- ===================================================================== -->
-    <!-- ENDE DES KONFIGURATIONSBEREICHS                                       -->
-    <!-- ===================================================================== -->
-
-
-    <!-- Hauptcontainer der App -->
     <main class="w-full max-w-2xl mx-auto">
-        
-        <!-- Kopfbereich mit Titel und Punktestand (wird im Spiel angezeigt) -->
         <header id="game-header" class="hidden mb-4 flex items-center justify-between text-parchment-100 px-1">
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-400">
@@ -231,19 +197,14 @@
                     <p id="header-topic-mini" class="text-xs text-slate-400 truncate max-w-[160px] sm:max-w-[260px]">Geschichts-Challenge</p>
                 </div>
             </div>
-            
             <div class="flex items-center gap-3 bg-royal-900/90 border border-gold-500/30 px-3.5 py-1.5 rounded-full shadow-lg">
                 <span class="text-xs text-slate-300 uppercase tracking-wider">Punkte</span>
                 <span id="score-display" class="font-serif font-bold text-lg text-gold-400">0</span>
             </div>
         </header>
-
-        <!-- Fortschrittsbalken -->
         <div id="progress-container" class="hidden w-full bg-royal-800 h-2 rounded-full mb-4 overflow-hidden border border-slate-700/60">
             <div id="progress-bar" class="bg-gradient-to-r from-gold-600 to-gold-400 h-full transition-all duration-500 ease-out" style="width: 10%"></div>
         </div>
-
-        <!-- KARTE 1: STARTBILDSCHIRM -->
         <section id="screen-start" class="parchment-card rounded-2xl p-6 sm:p-10 text-center animate-enter">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-royal-900 text-gold-400 text-xs font-semibold uppercase tracking-widest mb-4 shadow-sm">
                 <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -251,15 +212,12 @@
                 </svg>
                 <span id="start-presenter">Interaktives Referats-Spiel</span>
             </div>
-
             <h1 id="start-title" class="font-serif text-2xl sm:text-4xl font-extrabold text-royal-950 leading-tight mb-3">
                 Geschichts-Challenge
             </h1>
             <p id="start-subtitle" class="text-parchment-800 text-sm sm:text-base max-w-lg mx-auto mb-6 leading-relaxed">
                 Teste dein Wissen aus dem Referat in zwei spannenden Runden!
             </p>
-
-            <!-- Spielregeln Übersicht -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-7">
                 <div class="bg-white/70 rounded-xl p-4 border border-parchment-300 shadow-sm">
                     <div class="flex items-center gap-2.5 mb-1.5">
@@ -270,7 +228,6 @@
                         Bringe die historischen Ereignisse in die richtige chronologische Reihenfolge von oben (frühestes) nach unten (spätestes).
                     </p>
                 </div>
-
                 <div class="bg-white/70 rounded-xl p-4 border border-parchment-300 shadow-sm">
                     <div class="flex items-center gap-2.5 mb-1.5">
                         <span class="w-7 h-7 rounded-lg bg-royal-900 text-gold-400 font-serif font-bold flex items-center justify-center text-sm">II</span>
@@ -281,8 +238,6 @@
                     </p>
                 </div>
             </div>
-
-            <!-- Namenseingabe (Optional für Vergleich im Klassenzimmer) -->
             <div class="max-w-xs mx-auto mb-6">
                 <label for="player-name" class="block text-xs font-semibold uppercase tracking-wider text-parchment-800 mb-1.5">
                     Dein Name / Spitzname (optional)
@@ -290,7 +245,6 @@
                 <input type="text" id="player-name" maxlength="20" placeholder="z. B. Historiker_99" 
                     class="w-full px-4 py-2.5 rounded-xl bg-white border border-parchment-300 text-center font-medium text-royal-900 focus:outline-none focus:ring-2 focus:ring-gold-500 shadow-inner">
             </div>
-
             <button onclick="startGame()" 
                 class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-royal-900 to-royal-800 hover:from-royal-800 hover:to-slate-800 text-gold-400 font-serif font-bold text-base sm:text-lg tracking-wide shadow-xl hover:shadow-2xl transform transition active:scale-95 flex items-center justify-center gap-3 mx-auto border border-gold-500/40">
                 <span>Challenge starten</span>
@@ -299,9 +253,6 @@
                 </svg>
             </button>
         </section>
-
-
-        <!-- KARTE 2: RUNDE 1 - ZEITSTRAHL SORTIEREN -->
         <section id="screen-timeline" class="hidden parchment-card rounded-2xl p-5 sm:p-8 animate-enter">
             <div class="mb-4">
                 <span class="inline-block px-2.5 py-0.5 rounded-md bg-gold-500/20 text-gold-600 font-bold text-xs uppercase tracking-wider mb-1">
@@ -312,16 +263,9 @@
                     Nutze die Pfeile <strong class="text-royal-900">▲ / ▼</strong>, um die Ereignisse von <strong class="text-royal-900">oben (früher)</strong> nach <strong class="text-royal-900">unten (später)</strong> zu sortieren.
                 </p>
             </div>
-
-            <!-- Liste der sortierbaren Ereignisse -->
             <div id="timeline-list" class="timeline-connector space-y-2.5 my-5">
-                <!-- Wird dynamisch per JS gefüllt -->
             </div>
-
-            <!-- Feedback-Box nach Überprüfung -->
             <div id="timeline-feedback" class="hidden rounded-xl p-4 mb-4 text-sm border"></div>
-
-            <!-- Aktions-Buttons -->
             <div class="flex flex-col sm:flex-row gap-3 mt-4">
                 <button id="btn-check-timeline" onclick="checkTimeline()" 
                     class="w-full py-3.5 px-6 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-400 font-bold text-sm sm:text-base shadow-lg transition active:scale-95 flex items-center justify-center gap-2 border border-gold-500/40">
@@ -330,7 +274,6 @@
                     </svg>
                     <span>Reihenfolge überprüfen</span>
                 </button>
-
                 <button id="btn-next-round" onclick="startQuizRound()" 
                     class="hidden w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-royal-950 font-bold text-sm sm:text-base shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
                     <span>Weiter zu Runde 2 (Quiz)</span>
@@ -340,16 +283,11 @@
                 </button>
             </div>
         </section>
-
-
-        <!-- KARTE 3: RUNDE 2 - MULTIPLE-CHOICE QUIZ -->
         <section id="screen-quiz" class="hidden parchment-card rounded-2xl p-5 sm:p-8 animate-enter">
-            <!-- Quiz Header: Fragennummer & Timer -->
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-parchment-300">
                 <span id="quiz-counter" class="px-3 py-1 rounded-lg bg-royal-900 text-gold-400 font-bold text-xs uppercase tracking-wider">
                     Frage 1 / 5
                 </span>
-                
                 <div class="flex items-center gap-1.5 text-royal-900 font-bold text-sm bg-white/80 px-3 py-1 rounded-lg border border-parchment-300">
                     <svg id="timer-icon" class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -357,24 +295,15 @@
                     <span id="quiz-timer">20s</span>
                 </div>
             </div>
-
-            <!-- Fragetext -->
             <h2 id="quiz-question" class="font-serif text-lg sm:text-xl font-bold text-royal-950 leading-snug mb-5">
                 Hier steht die Frage...
             </h2>
-
-            <!-- Antwortmöglichkeiten -->
             <div id="quiz-options" class="space-y-3">
-                <!-- Wird dynamisch per JS gefüllt -->
             </div>
-
-            <!-- Erklärung nach Antwort -->
             <div id="quiz-explanation" class="hidden mt-5 rounded-xl p-4 bg-royal-900/5 border border-royal-900/15 text-sm text-royal-900">
                 <p id="quiz-feedback-title" class="font-bold mb-1"></p>
                 <p id="quiz-explanation-text" class="text-slate-700 leading-relaxed"></p>
             </div>
-
-            <!-- Weiter-Button -->
             <button id="btn-next-question" onclick="nextQuestion()" 
                 class="hidden mt-5 w-full py-3.5 px-6 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-400 font-bold text-sm sm:text-base shadow-lg transition active:scale-95 flex items-center justify-center gap-2 border border-gold-500/40">
                 <span id="btn-next-question-text">Nächste Frage</span>
@@ -383,9 +312,6 @@
                 </svg>
             </button>
         </section>
-
-
-        <!-- KARTE 4: AUSWERTUNG & ERGEBNIS -->
         <section id="screen-result" class="hidden parchment-card rounded-2xl p-6 sm:p-10 text-center animate-enter">
             <!-- Medaille / Trophäe -->
             <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 p-1 shadow-xl">
@@ -395,7 +321,6 @@
                     </svg>
                 </div>
             </div>
-
             <p id="result-player-greeting" class="text-xs uppercase tracking-widest font-bold text-gold-600 mb-1">
                 Challenge abgeschlossen!
             </p>
@@ -405,16 +330,12 @@
             <p id="result-rank-desc" class="text-sm text-parchment-800 max-w-md mx-auto mb-6">
                 Hervorragende Leistung! Du hast das Thema des Referats bestens verstanden.
             </p>
-
-            <!-- Gesamtpunktzahl Box -->
             <div class="bg-royal-950 text-parchment-50 rounded-2xl p-5 mb-6 border border-gold-500/40 shadow-inner">
                 <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Deine Gesamtpunktzahl</p>
                 <div class="flex items-baseline justify-center gap-2">
                     <span id="final-score" class="font-serif text-4xl sm:text-5xl font-extrabold text-gold-400">0</span>
                     <span id="final-max-score" class="text-sm text-slate-400">/ 1000 Pkt.</span>
                 </div>
-
-                <!-- Aufschlüsselung -->
                 <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-800 text-xs sm:text-sm">
                     <div class="bg-royal-900/80 rounded-xl p-2.5">
                         <span class="block text-slate-400 text-xs">Runde 1: Zeitstrahl</span>
@@ -426,8 +347,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Buttons: Ergebnis kopieren & Nochmal spielen -->
             <div class="flex flex-col sm:flex-row gap-3 justify-center">
                 <button onclick="copyResultToClipboard()" id="btn-copy-result"
                     class="py-3.5 px-5 rounded-xl bg-white hover:bg-parchment-100 text-royal-900 font-bold text-sm border border-parchment-300 shadow-sm transition active:scale-95 flex items-center justify-center gap-2">
@@ -436,7 +355,6 @@
                     </svg>
                     <span>Ergebnis kopieren</span>
                 </button>
-
                 <button onclick="resetGame()" 
                     class="py-3.5 px-6 rounded-xl bg-royal-900 hover:bg-royal-800 text-gold-400 font-bold text-sm shadow-lg transition active:scale-95 flex items-center justify-center gap-2 border border-gold-500/40">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -446,16 +364,11 @@
                 </button>
             </div>
         </section>
-
-        <!-- Dezenter Footer -->
         <footer class="text-center mt-5 text-slate-400 text-xs">
             <p>Geschichts-Minigame • Optimiert für Smartphone & Tablet</p>
         </footer>
     </main>
-
-    <!-- Spiellogik -->
     <script>
-        // Spielzustand
         let state = {
             playerName: "",
             score: 0,
@@ -468,35 +381,27 @@
             timerInterval: null,
             timeLeft: 20
         };
-
         const POINTS_PER_TIMELINE_ITEM = 100;
         const POINTS_PER_QUIZ_BASE = 150;
         const POINTS_PER_SECOND_BONUS = 5;
-
-        // Initialisierung beim Laden der Seite
         window.onload = function() {
             document.getElementById('start-title').textContent = GAME_DATA.topicTitle;
             document.getElementById('start-subtitle').textContent = GAME_DATA.subtitle;
             document.getElementById('start-presenter').textContent = GAME_DATA.presenterName;
             document.getElementById('header-topic-mini').textContent = GAME_DATA.topicTitle;
         };
-
-        // Hilfsfunktion: Array zufällig mischen (Fisher-Yates)
         function shuffleArray(array) {
             const arr = [...array];
             for (let i = arr.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [arr[i], arr[j]] = [arr[j], arr[i]];
             }
-            // Sicherstellen, dass es nicht zufällig schon exakt richtig sortiert ist
             const isAlreadySorted = arr.every((item, idx) => item.correctOrder === idx);
             if (isAlreadySorted && arr.length > 1) {
                 [arr[0], arr[1]] = [arr[1], arr[0]];
             }
             return arr;
         }
-
-        // Punkteanzeige aktualisieren
         function addScore(points) {
             state.score += points;
             const scoreEl = document.getElementById('score-display');
@@ -504,13 +409,9 @@
             scoreEl.classList.add('scale-125', 'text-white');
             setTimeout(() => scoreEl.classList.remove('scale-125', 'text-white'), 300);
         }
-
-        // Fortschrittsbalken aktualisieren
         function updateProgress(percent) {
             document.getElementById('progress-bar').style.width = `${percent}%`;
         }
-
-        // Spiel starten
         function startGame() {
             const nameInput = document.getElementById('player-name').value.trim();
             state.playerName = nameInput || "Gast-Historiker/in";
@@ -519,52 +420,38 @@
             state.timelineCorrectCount = 0;
             state.currentQuestionIndex = 0;
             state.quizCorrectCount = 0;
-
             document.getElementById('score-display').textContent = "0";
             document.getElementById('screen-start').classList.add('hidden');
             document.getElementById('screen-result').classList.add('hidden');
             document.getElementById('game-header').classList.remove('hidden');
             document.getElementById('progress-container').classList.remove('hidden');
-
             initTimelineRound();
         }
-
-        // ==========================================
-        // RUNDE 1: ZEITSTRAHL-LOGIK
-        // ==========================================
         function initTimelineRound() {
             document.getElementById('header-round-label').textContent = "Runde 1 von 2 • Zeitstrahl";
             updateProgress(15);
-
-            // Ereignisse mit ursprünglichem Index versehen und mischen
             const indexedEvents = GAME_DATA.timelineEvents.map((ev, index) => ({
                 ...ev,
                 correctOrder: index
             }));
             state.timelineOrder = shuffleArray(indexedEvents);
-
             document.getElementById('timeline-feedback').classList.add('hidden');
             document.getElementById('btn-check-timeline').classList.remove('hidden');
             document.getElementById('btn-next-round').classList.add('hidden');
             document.getElementById('screen-timeline').classList.remove('hidden');
-
             renderTimelineList();
         }
-
         function renderTimelineList() {
             const container = document.getElementById('timeline-list');
             container.innerHTML = '';
-
             state.timelineOrder.forEach((item, index) => {
                 const isFirst = index === 0;
                 const isLast = index === state.timelineOrder.length - 1;
                 const isCorrect = state.timelineEvaluated && item.correctOrder === index;
                 const isWrong = state.timelineEvaluated && item.correctOrder !== index;
-
                 let cardStyle = "bg-white border-parchment-300";
                 let badgeStyle = "bg-royal-900 text-gold-400";
                 let badgeContent = index + 1;
-
                 if (isCorrect) {
                     cardStyle = "bg-emerald-50 border-emerald-500 ring-1 ring-emerald-500";
                     badgeStyle = "bg-emerald-600 text-white";
@@ -574,10 +461,8 @@
                     badgeStyle = "bg-rose-600 text-white";
                     badgeContent = "✗";
                 }
-
                 const card = document.createElement('div');
                 card.className = `relative z-10 flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl border shadow-sm transition-all duration-200 ${cardStyle}`;
-                
                 card.innerHTML = `
                     <div class="flex items-start sm:items-center gap-3 flex-1 min-w-0">
                         <div class="w-8 h-8 rounded-full ${badgeStyle} font-bold text-xs flex items-center justify-center shrink-0 shadow-sm mt-0.5 sm:mt-0">
@@ -589,7 +474,6 @@
                             <p class="text-xs text-slate-600 leading-snug mt-0.5">${item.hint}</p>
                         </div>
                     </div>
-
                     ${!state.timelineEvaluated ? `
                     <div class="flex flex-col gap-1 shrink-0">
                         <button onclick="moveTimelineItem(${index}, -1)" ${isFirst ? 'disabled' : ''} 
@@ -614,42 +498,32 @@
                 container.appendChild(card);
             });
         }
-
         function moveTimelineItem(index, direction) {
             if (state.timelineEvaluated) return;
             const targetIndex = index + direction;
             if (targetIndex < 0 || targetIndex >= state.timelineOrder.length) return;
-
-            // Tauschen
             const temp = state.timelineOrder[index];
             state.timelineOrder[index] = state.timelineOrder[targetIndex];
             state.timelineOrder[targetIndex] = temp;
-
             renderTimelineList();
         }
-
         function checkTimeline() {
             if (state.timelineEvaluated) return;
             state.timelineEvaluated = true;
-
             let correctCount = 0;
             state.timelineOrder.forEach((item, index) => {
                 if (item.correctOrder === index) {
                     correctCount++;
                 }
             });
-
             state.timelineCorrectCount = correctCount;
             const earnedPoints = correctCount * POINTS_PER_TIMELINE_ITEM;
             addScore(earnedPoints);
             updateProgress(45);
-
             renderTimelineList();
-
             const feedbackBox = document.getElementById('timeline-feedback');
             const total = state.timelineOrder.length;
             feedbackBox.classList.remove('hidden');
-
             if (correctCount === total) {
                 feedbackBox.className = "rounded-xl p-4 mb-4 text-sm border bg-emerald-50 border-emerald-300 text-emerald-900";
                 feedbackBox.innerHTML = `<strong>Perfekt! Alle ${total} Ereignisse richtig eingeordnet!</strong> Du sicherst dir volle ${earnedPoints} Punkte.`;
@@ -660,14 +534,9 @@
                 feedbackBox.className = "rounded-xl p-4 mb-4 text-sm border bg-rose-50 border-rose-300 text-rose-900";
                 feedbackBox.innerHTML = `<strong>${correctCount} von ${total} richtig.</strong> Schau dir die eingeblendeten Jahreszahlen an – gleich im Quiz kannst du wieder aufholen! (+${earnedPoints} Punkte)`;
             }
-
             document.getElementById('btn-check-timeline').classList.add('hidden');
             document.getElementById('btn-next-round').classList.remove('hidden');
         }
-
-        // ==========================================
-        // RUNDE 2: QUIZ-LOGIK
-        // ==========================================
         function startQuizRound() {
             document.getElementById('screen-timeline').classList.add('hidden');
             document.getElementById('screen-quiz').classList.remove('hidden');
@@ -675,26 +544,19 @@
             state.currentQuestionIndex = 0;
             loadQuestion();
         }
-
         function loadQuestion() {
             clearInterval(state.timerInterval);
             state.questionAnswered = false;
             state.timeLeft = 20;
-
             const qIndex = state.currentQuestionIndex;
             const totalQ = GAME_DATA.quizQuestions.length;
             const currentQ = GAME_DATA.quizQuestions[qIndex];
-
-            // Fortschritt berechnen (45% bis 95%)
             const progressPercent = 45 + Math.round(((qIndex) / totalQ) * 50);
             updateProgress(progressPercent);
-
             document.getElementById('quiz-counter').textContent = `Frage ${qIndex + 1} / ${totalQ}`;
             document.getElementById('quiz-question').textContent = currentQ.question;
             document.getElementById('quiz-explanation').classList.add('hidden');
             document.getElementById('btn-next-question').classList.add('hidden');
-
-            // Timer anzeigen & starten
             updateTimerDisplay();
             state.timerInterval = setInterval(() => {
                 state.timeLeft--;
@@ -704,12 +566,9 @@
                     handleTimeOut();
                 }
             }, 1000);
-
-            // Antwort-Buttons generieren
             const optionsContainer = document.getElementById('quiz-options');
             optionsContainer.innerHTML = '';
             const letters = ['A', 'B', 'C', 'D'];
-
             currentQ.options.forEach((optText, idx) => {
                 const btn = document.createElement('button');
                 btn.id = `quiz-opt-${idx}`;
@@ -724,7 +583,6 @@
                 optionsContainer.appendChild(btn);
             });
         }
-
         function updateTimerDisplay() {
             const timerEl = document.getElementById('quiz-timer');
             const iconEl = document.getElementById('timer-icon');
@@ -737,40 +595,31 @@
                 iconEl.classList.remove('text-rose-600');
             }
         }
-
         function handleTimeOut() {
             if (state.questionAnswered) return;
             state.questionAnswered = true;
             const currentQ = GAME_DATA.quizQuestions[state.currentQuestionIndex];
             revealQuizFeedback(false, currentQ.correctIndex, -1, true);
         }
-
         function selectAnswer(selectedIndex) {
             if (state.questionAnswered) return;
             state.questionAnswered = true;
             clearInterval(state.timerInterval);
-
             const currentQ = GAME_DATA.quizQuestions[state.currentQuestionIndex];
             const isCorrect = selectedIndex === currentQ.correctIndex;
-
             if (isCorrect) {
                 state.quizCorrectCount++;
                 const timeBonus = state.timeLeft * POINTS_PER_SECOND_BONUS;
                 addScore(POINTS_PER_QUIZ_BASE + timeBonus);
             }
-
             revealQuizFeedback(isCorrect, currentQ.correctIndex, selectedIndex, false);
         }
-
         function revealQuizFeedback(isCorrect, correctIdx, selectedIdx, isTimeout) {
             const currentQ = GAME_DATA.quizQuestions[state.currentQuestionIndex];
-
-            // Alle Optionen einfärben und deaktivieren
             currentQ.options.forEach((_, idx) => {
                 const btn = document.getElementById(`quiz-opt-${idx}`);
                 btn.disabled = true;
                 btn.classList.remove('hover:bg-parchment-100');
-
                 if (idx === correctIdx) {
                     btn.className = "w-full text-left p-3.5 sm:p-4 rounded-xl bg-emerald-50 border-2 border-emerald-500 shadow-sm flex items-center gap-3.5";
                     btn.querySelector('span:first-child').className = "w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0";
@@ -783,12 +632,9 @@
                     btn.className = "w-full text-left p-3.5 sm:p-4 rounded-xl bg-white/50 border border-parchment-200 opacity-60 flex items-center gap-3.5";
                 }
             });
-
-            // Erklärung anzeigen
             const expBox = document.getElementById('quiz-explanation');
             const titleEl = document.getElementById('quiz-feedback-title');
             const textEl = document.getElementById('quiz-explanation-text');
-
             expBox.classList.remove('hidden');
             if (isTimeout) {
                 titleEl.textContent = "⏰ Zeit abgelaufen!";
@@ -802,8 +648,6 @@
                 titleEl.className = "font-bold mb-1 text-rose-700";
             }
             textEl.textContent = currentQ.explanation;
-
-            // Button-Text anpassen
             const nextBtn = document.getElementById('btn-next-question');
             const nextBtnText = document.getElementById('btn-next-question-text');
             if (state.currentQuestionIndex === GAME_DATA.quizQuestions.length - 1) {
@@ -813,7 +657,6 @@
             }
             nextBtn.classList.remove('hidden');
         }
-
         function nextQuestion() {
             state.currentQuestionIndex++;
             if (state.currentQuestionIndex < GAME_DATA.quizQuestions.length) {
@@ -822,31 +665,22 @@
                 showResults();
             }
         }
-
-        // ==========================================
-        // AUSWERTUNG & RANGLISTE
-        // ==========================================
         function showResults() {
             updateProgress(100);
             document.getElementById('screen-quiz').classList.add('hidden');
             document.getElementById('game-header').classList.add('hidden');
             document.getElementById('screen-result').classList.remove('hidden');
-
             const maxTimelinePoints = GAME_DATA.timelineEvents.length * POINTS_PER_TIMELINE_ITEM;
             const maxQuizPoints = GAME_DATA.quizQuestions.length * (POINTS_PER_QUIZ_BASE + 20 * POINTS_PER_SECOND_BONUS);
             const maxTotalPoints = maxTimelinePoints + maxQuizPoints;
             const percentage = Math.round((state.score / maxTotalPoints) * 100);
-
             document.getElementById('result-player-greeting').textContent = `Stark gespielt, ${state.playerName}!`;
             document.getElementById('final-score').textContent = state.score;
             document.getElementById('final-max-score').textContent = `/ ${maxTotalPoints} Pkt.`;
             document.getElementById('stat-timeline').textContent = `${state.timelineCorrectCount} / ${GAME_DATA.timelineEvents.length} richtig`;
             document.getElementById('stat-quiz').textContent = `${state.quizCorrectCount} / ${GAME_DATA.quizQuestions.length} richtig`;
-
-            // Historischen Rang vergeben
             let rankTitle = "";
             let rankDesc = "";
-
             if (percentage >= 80) {
                 rankTitle = "🏛️ Geschichts-Professor/in";
                 rankDesc = "Exzellent! Du beherrschst sowohl die zeitliche Einordnung als auch die historischen Hintergründe souverän.";
@@ -860,22 +694,17 @@
                 rankTitle = "⏳ Zeitreisende/r in Ausbildung";
                 rankDesc = "Aller Anfang ist schwer! Jetzt kennst du die Lösungen – starte eine zweite Runde für den Highscore!";
             }
-
             document.getElementById('result-rank-title').textContent = rankTitle;
             document.getElementById('result-rank-desc').textContent = rankDesc;
         }
-
-        // Ergebnis in die Zwischenablage kopieren (für Chat/Tafelvergleich)
         function copyResultToClipboard() {
             const text = `🏆 ${GAME_DATA.topicTitle} – Geschichts-Challenge\n👤 ${state.playerName}: ${state.score} Punkte (${document.getElementById('result-rank-title').textContent})`;
-            
             const tempInput = document.createElement('textarea');
             tempInput.value = text;
             document.body.appendChild(tempInput);
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-
             const btn = document.getElementById('btn-copy-result');
             const originalHTML = btn.innerHTML;
             btn.innerHTML = `<span class="text-emerald-700 font-bold">✓ Ergebnis kopiert!</span>`;
@@ -883,7 +712,6 @@
                 btn.innerHTML = originalHTML;
             }, 2000);
         }
-
         function resetGame() {
             document.getElementById('screen-result').classList.add('hidden');
             document.getElementById('progress-container').classList.add('hidden');
